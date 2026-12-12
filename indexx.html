@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaik Khaja Moin | Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a2e;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+        /* Navigation */
+        nav {
+            background-color: rgba(10, 10, 46, 0.95);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #00d4ff;
+        }
+        nav .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        nav ul li a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #00d4ff;
+            color: #0a0a2e;
+        }
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0a0a2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(138,43,226,0.1) 0%, transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            border-radius: 50%;
+        }
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content h1 {
+            font-size: 52px;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0,212,255,0.3);
+        }
+        .hero-content h2 {
+            font-size: 26px;
+            color: #a0a0d0;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+        .hero-content p {
+            font-size: 18px;
+            color: #c0c0e0;
+            margin-bottom: 30px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .hero-buttons a {
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0088cc);
+            color: #0a0a2e;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,212,255,0.4);
+        }
+        .btn-secondary {
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+        }
+        .btn-secondary:hover {
+            background-color: #00d4ff;
+            color: #0a0a2e;
+            transform: translateY(-3px);
+        }
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 60px 40px;
+            background-color: #0d0d3a;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-item .number {
+            font-size: 42px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        .stat-item .label {
+            font-size: 16px;
+            color: #a0a0d0;
+            margin-top: 5px;
+        }
+        /* Footer */
+        footer {
+            background-color: #050520;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #1a1a4e;
+        }
+        footer p {
+            color: #808090;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">&lt;SKM /&gt;</div>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm Shaik Khaja Moin</h1>
+            <h2>Developer | Technical Enthusiast | Campus Ambassador</h2>
+            <p>
+                A passionate and driven developer with hands-on experience in building web applications,
+                participating in technical hackathons, and leading initiatives in various technical communities.
+                I thrive on solving complex problems, learning new technologies, and making an impact
+                through innovation and collaboration.
+            </p>
+            <div class="hero-buttons">
+                <a href="projects.html" class="btn-primary">View My Projects</a>
+                <a href="contact.html" class="btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats">
+        <div class="stat-item">
+            <div class="number">5+</div>
+            <div class="label">Technical Projects</div>
+        </div>
+        <div class="stat-item">
+            <div class="number">4+</div>
+            <div class="label">Workshops Attended</div>
+        </div>
+        <div class="stat-item">
+            <div class="number">3+</div>
+            <div class="label">Clubs & Organizations</div>
+        </div>
+        <div class="stat-item">
+            <div class="number">1+</div>
+            <div class="label">Hackathon Participated</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Shaik Khaja Moin. All Rights Reserved. | Built with HTML5 & CSS3</p>
+    </footer>
+</body>
+</html>
