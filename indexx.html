@@ -3,192 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shaik Khaja Moin | Home</title>
+    <title>Shaik Khaja Moin | Portfolio</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0a0a2e;
-            color: #e0e0e0;
-            line-height: 1.7;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0a0a2e; color: #e0e0e0; line-height: 1.7; }
+
         /* Navigation */
-        nav {
-            background-color: rgba(10, 10, 46, 0.95);
-            padding: 15px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 2px solid #00d4ff;
-        }
-        nav .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #00d4ff;
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-        }
-        nav ul li a {
-            color: #e0e0e0;
-            text-decoration: none;
-            font-size: 16px;
-            padding: 8px 16px;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-        }
-        nav ul li a:hover,
-        nav ul li a.active {
-            background-color: #00d4ff;
-            color: #0a0a2e;
-        }
+        nav { background-color: rgba(10,10,46,0.95); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 2px solid #00d4ff; }
+        nav .logo { font-size: 24px; font-weight: bold; color: #00d4ff; }
+        nav ul { list-style: none; display: flex; gap: 20px; }
+        nav ul li a { color: #e0e0e0; text-decoration: none; font-size: 15px; padding: 8px 14px; border-radius: 5px; transition: all 0.3s ease; }
+        nav ul li a:hover { background-color: #00d4ff; color: #0a0a2e; }
+
+        /* Common Section Styles */
+        section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 36px; color: #00d4ff; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #1a1a4e; }
+        .section-subtitle { font-size: 18px; color: #a0a0d0; margin-bottom: 40px; }
+        .section p { font-size: 16px; color: #c0c0e0; margin-bottom: 15px; text-align: justify; }
+
         /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 120px 40px 80px;
-            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0a0a2e 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
-            top: -100px;
-            right: -100px;
-            border-radius: 50%;
-        }
-        .hero::after {
-            content: '';
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(138,43,226,0.1) 0%, transparent 70%);
-            bottom: -50px;
-            left: -50px;
-            border-radius: 50%;
-        }
-        .hero-content {
-            max-width: 800px;
-            position: relative;
-            z-index: 1;
-        }
-        .hero-content h1 {
-            font-size: 52px;
-            color: #00d4ff;
-            margin-bottom: 10px;
-            text-shadow: 0 0 20px rgba(0,212,255,0.3);
-        }
-        .hero-content h2 {
-            font-size: 26px;
-            color: #a0a0d0;
-            margin-bottom: 20px;
-            font-weight: 400;
-        }
-        .hero-content p {
-            font-size: 18px;
-            color: #c0c0e0;
-            margin-bottom: 30px;
-            max-width: 650px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .hero-buttons a {
-            padding: 14px 35px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #00d4ff, #0088cc);
-            color: #0a0a2e;
-        }
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0,212,255,0.4);
-        }
-        .btn-secondary {
-            border: 2px solid #00d4ff;
-            color: #00d4ff;
-        }
-        .btn-secondary:hover {
-            background-color: #00d4ff;
-            color: #0a0a2e;
-            transform: translateY(-3px);
-        }
-        /* Stats Section */
-        .stats {
-            display: flex;
-            justify-content: center;
-            gap: 60px;
-            padding: 60px 40px;
-            background-color: #0d0d3a;
-            flex-wrap: wrap;
-        }
-        .stat-item {
-            text-align: center;
-        }
-        .stat-item .number {
-            font-size: 42px;
-            font-weight: bold;
-            color: #00d4ff;
-        }
-        .stat-item .label {
-            font-size: 16px;
-            color: #a0a0d0;
-            margin-top: 5px;
-        }
+        #home { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 40px 80px; background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0a0a2e 100%); position: relative; overflow: hidden; max-width: 100%; }
+        #home::before { content: ''; position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%); top: -100px; right: -100px; border-radius: 50%; }
+        #home::after { content: ''; position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(138,43,226,0.1) 0%, transparent 70%); bottom: -50px; left: -50px; border-radius: 50%; }
+        .hero-content { max-width: 800px; position: relative; z-index: 1; }
+        .hero-content h1 { font-size: 52px; color: #00d4ff; margin-bottom: 10px; text-shadow: 0 0 20px rgba(0,212,255,0.3); }
+        .hero-content h2 { font-size: 26px; color: #a0a0d0; margin-bottom: 20px; font-weight: 400; }
+        .hero-content p { font-size: 18px; color: #c0c0e0; margin-bottom: 30px; max-width: 650px; margin-left: auto; margin-right: auto; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .hero-buttons a { padding: 14px 35px; border-radius: 30px; text-decoration: none; font-size: 16px; font-weight: 600; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, #00d4ff, #0088cc); color: #0a0a2e; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,212,255,0.4); }
+        .btn-secondary { border: 2px solid #00d4ff; color: #00d4ff; }
+        .btn-secondary:hover { background-color: #00d4ff; color: #0a0a2e; transform: translateY(-3px); }
+
+        /* Stats */
+        .stats { display: flex; justify-content: center; gap: 60px; padding: 40px; background-color: #0d0d3a; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+        .stat-item { text-align: center; }
+        .stat-item .number { font-size: 42px; font-weight: bold; color: #00d4ff; }
+        .stat-item .label { font-size: 16px; color: #a0a0d0; margin-top: 5px; }
+
+        /* About Section */
+        .timeline { position: relative; padding-left: 40px; }
+        .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: #00d4ff; }
+        .timeline-item { position: relative; margin-bottom: 35px; padding-left: 30px; }
+        .timeline-item::before { content: ''; position: absolute; left: -30px; top: 5px; width: 14px; height: 14px; background: #00d4ff; border-radius: 50%; border: 3px solid #0a0a2e; }
+        .timeline-item h3 { font-size: 20px; color: #00d4ff; margin-bottom: 5px; }
+        .timeline-item .org { font-size: 15px; color: #a0a0d0; font-style: italic; margin-bottom: 8px; }
+        .timeline-item p { font-size: 15px; color: #c0c0e0; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
+        .about-card { background: #0d0d3a; padding: 30px; border-radius: 10px; border: 1px solid #1a1a4e; }
+        .about-card h3 { font-size: 20px; color: #00d4ff; margin-bottom: 15px; }
+        .about-card p { text-align: left; }
+
+        /* Skills Section */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .skill-card { background: #0d0d3a; padding: 30px; border-radius: 12px; border: 1px solid #1a1a4e; transition: all 0.3s ease; }
+        .skill-card:hover { border-color: #00d4ff; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,212,255,0.1); }
+        .skill-card h3 { font-size: 20px; color: #00d4ff; margin-bottom: 15px; }
+        .skill-bar-container { margin-bottom: 15px; }
+        .skill-bar-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 14px; color: #c0c0e0; }
+        .skill-bar { height: 10px; background: #1a1a4e; border-radius: 5px; overflow: hidden; }
+        .skill-bar-fill { height: 100%; border-radius: 5px; transition: width 1s ease; }
+        .fill-html { background: linear-gradient(90deg, #e44d26, #f16529); width: 90%; }
+        .fill-css { background: linear-gradient(90deg, #1572b6, #33a9dc); width: 85%; }
+        .fill-js { background: linear-gradient(90deg, #f7df1e, #e8d44d); width: 80%; }
+        .fill-python { background: linear-gradient(90deg, #3776ab, #ffd43b); width: 82%; }
+        .fill-java { background: linear-gradient(90deg, #f89820, #5382a1); width: 75%; }
+        .fill-c { background: linear-gradient(90deg, #00599c, #007dcc); width: 78%; }
+        .fill-cpp { background: linear-gradient(90deg, #0057b8, #007dc8); width: 76%; }
+        .fill-sql { background: linear-gradient(90deg, #00758f, #f29111); width: 70%; }
+        .fill-git { background: linear-gradient(90deg, #f05032, #de4c36); width: 80%; }
+        .fill-tkinter { background: linear-gradient(90deg, #b2222f, #ff6347); width: 72%; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .tool-item { background: #0d0d3a; padding: 20px; border-radius: 10px; border: 1px solid #1a1a4e; text-align: center; }
+        .tool-item h4 { color: #00d4ff; margin-bottom: 8px; font-size: 16px; }
+        .tool-item p { color: #a0a0d0; font-size: 14px; }
+
+        /* Projects Section */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; }
+        .project-card { background: #0d0d3a; padding: 30px; border-radius: 12px; border: 1px solid #1a1a4e; transition: all 0.3s ease; }
+        .project-card:hover { border-color: #00d4ff; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,212,255,0.1); }
+        .project-card h3 { font-size: 22px; color: #00d4ff; margin-bottom: 10px; }
+        .project-card .tech { color: #a0a0d0; font-size: 14px; margin-bottom: 12px; font-style: italic; }
+        .project-card p { font-size: 15px; color: #c0c0e0; }
+
+        /* Achievements Section */
+        .achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .achievement-card { background: #0d0d3a; padding: 30px; border-radius: 12px; border: 1px solid #1a1a4e; transition: all 0.3s ease; }
+        .achievement-card:hover { border-color: #00d4ff; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,212,255,0.1); }
+        .achievement-card .icon { font-size: 36px; margin-bottom: 15px; }
+        .achievement-card h3 { font-size: 20px; color: #00d4ff; margin-bottom: 10px; }
+        .achievement-card p { font-size: 15px; color: #c0c0e0; }
+
+        /* Contact Section */
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .contact-info { background: #0d0d3a; padding: 30px; border-radius: 12px; border: 1px solid #1a1a4e; }
+        .contact-info h3 { font-size: 22px; color: #00d4ff; margin-bottom: 20px; }
+        .contact-detail { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .contact-detail .icon { font-size: 24px; color: #00d4ff; }
+        .contact-detail p { font-size: 16px; color: #c0c0e0; }
+        .contact-form { background: #0d0d3a; padding: 30px; border-radius: 12px; border: 1px solid #1a1a4e; }
+        .contact-form h3 { font-size: 22px; color: #00d4ff; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; color: #a0a0d0; margin-bottom: 8px; font-size: 14px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; background: #0a0a2e; border: 1px solid #1a1a4e; border-radius: 8px; color: #e0e0e0; font-size: 15px; font-family: inherit; }
+        .form-group textarea { height: 120px; resize: vertical; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #00d4ff; }
+        .submit-btn { background: linear-gradient(135deg, #00d4ff, #0088cc); color: #0a0a2e; padding: 12px 35px; border: none; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,212,255,0.4); }
+
         /* Footer */
-        footer {
-            background-color: #050520;
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #1a1a4e;
-        }
-        footer p {
-            color: #808090;
-            font-size: 14px;
+        footer { background-color: #050520; text-align: center; padding: 30px; border-top: 1px solid #1a1a4e; }
+        footer p { color: #808090; font-size: 14px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+            nav ul { gap: 5px; }
+            nav ul li a { font-size: 13px; padding: 6px 8px; }
+            .hero-content h1 { font-size: 36px; }
+            .hero-content h2 { font-size: 20px; }
+            section { padding: 60px 20px; }
+            .stats { gap: 30px; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Navigation -->
     <nav>
         <div class="logo">&lt;SKM /&gt;</div>
         <ul>
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="skills.html">Skills</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="achievements.html">Achievements</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
-    <header class="hero">
+    <!-- HOME SECTION -->
+    <section id="home">
         <div class="hero-content">
             <h1>Hi, I'm Shaik Khaja Moin</h1>
             <h2>Developer | Technical Enthusiast | Campus Ambassador</h2>
@@ -199,13 +156,14 @@
                 through innovation and collaboration.
             </p>
             <div class="hero-buttons">
-                <a href="projects.html" class="btn-primary">View My Projects</a>
-                <a href="contact.html" class="btn-secondary">Get In Touch</a>
+                <a href="#projects" class="btn-primary">View My Projects</a>
+                <a href="#contact" class="btn-secondary">Get In Touch</a>
             </div>
         </div>
-    </header>
+    </section>
 
-    <section class="stats">
+    <!-- STATS -->
+    <div class="stats">
         <div class="stat-item">
             <div class="number">5+</div>
             <div class="label">Technical Projects</div>
@@ -220,12 +178,281 @@
         </div>
         <div class="stat-item">
             <div class="number">1+</div>
-            <div class="label">Hackathon Participated</div>
+            <div class="label">Hackathons Participated</div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">Get to know who I am, what drives me, and the journey that shapes me.</p>
+
+        <p>
+            I am Shaik Khaja Moin, a passionate and enthusiastic developer who is deeply committed to continuous
+            learning and growth in the field of technology. I have always been fascinated by the power of code
+            to transform ideas into reality, and I strive to be at the forefront of innovation in the tech world.
+            My journey in technology has been driven by curiosity, dedication, and a strong desire to make a
+            meaningful impact through my work.
+        </p>
+        <p>
+            Beyond just writing code, I believe in building communities, mentoring peers, and contributing to
+            the open-source ecosystem. I have actively participated in numerous technical workshops, hackathons,
+            and club activities that have sharpened my technical and leadership skills. My experience spans
+            across web development, desktop applications, database management, and technical project execution.
+        </p>
+        <p>
+            As a Developer and Technical Enthusiast, I have worked on multiple projects ranging from web
+            applications to desktop-based systems. I am proficient in HTML, CSS, JavaScript, Python, Java, C,
+            and C++. I have also gained practical experience in sponsorship acquisition and operations management
+            across various clubs and organizations, which has helped me develop strong interpersonal, negotiation,
+            and project management skills alongside my technical expertise.
+        </p>
+
+        <h2 class="section-title" style="margin-top: 50px;">My Journey & Experiences</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>IBM Agentic AI Workshop</h3>
+                <div class="org">IBM</div>
+                <p>
+                    Participated in the intensive Agentic AI workshop conducted by IBM, where I gained hands-on
+                    experience in building intelligent agents, understanding AI frameworks, and exploring the
+                    cutting-edge world of autonomous AI systems. This workshop significantly enhanced my
+                    understanding of artificial intelligence and its real-world applications, giving me exposure
+                    to industry-grade AI tools and methodologies that are shaping the future of technology.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h3>AI Workshop</h3>
+                <div class="org">Deloitte</div>
+                <p>
+                    Attended the comprehensive AI workshop organized by Deloitte, which provided deep insights
+                    into how artificial intelligence is being integrated into enterprise solutions. I learned
+                    about AI-driven analytics, automation strategies, and the future of AI in business
+                    transformation. This experience broadened my perspective on industry applications of AI
+                    and how technology leaders are leveraging AI for competitive advantage in the corporate world.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h3>Campus Ambassador</h3>
+                <div class="org">Bleep Education</div>
+                <p>
+                    Served as a Campus Ambassador for Bleep Education, where I was responsible for promoting
+                    educational initiatives, organizing tech events, and bridging the gap between the
+                    organization and the student community. This role helped me develop strong communication,
+                    leadership, and organizational skills while contributing to the tech education ecosystem.
+                    I organized workshops, managed social media campaigns, and coordinated with multiple
+                    stakeholders to ensure successful event execution.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h3>Futurix Technical Club</h3>
+                <div class="org">Futurix Technical Club</div>
+                <p>
+                    As an active member of the Futurix Technical Club, I have been involved in various technical
+                    projects, coding competitions, and tech discussions. I have collaborated with talented peers
+                    to solve complex problems, build innovative solutions, and foster a culture of technical
+                    excellence within the club. My contributions have included both individual and team-based
+                    technical projects, where I applied my knowledge of programming languages and frameworks
+                    to deliver practical solutions to real-world problems.
+                </p>
+            </div>
+            <div class="timeline-item">
+                <h3>Sponsorship & Operations Domain</h3>
+                <div class="org">Various Clubs & Organizations</div>
+                <p>
+                    Gained extensive experience in sponsorship acquisition and operations management across
+                    multiple clubs and organizations. I have successfully negotiated with sponsors, managed
+                    event logistics, coordinated teams, and ensured smooth execution of events. These
+                    experiences have equipped me with strong interpersonal, negotiation, and project management
+                    skills that complement my technical expertise and make me a well-rounded professional.
+                </p>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 50px;">What Drives Me</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>&#128218; Continuous Learning</h3>
+                <p>
+                    I am deeply passionate about learning new technologies and staying updated with the latest
+                    trends in software development and AI. Every day presents an opportunity to grow and
+                    expand my technical horizons.
+                </p>
+            </div>
+            <div class="about-card">
+                <h3>&#128640; Problem Solving</h3>
+                <p>
+                    I love tackling challenging problems and finding creative solutions. Whether it's debugging
+                    code, optimizing algorithms, or designing system architectures, I enjoy the process of
+                    turning challenges into achievements.
+                </p>
+            </div>
+            <div class="about-card">
+                <h3>&#129309; Community Building</h3>
+                <p>
+                    I believe in the power of community and collaboration. Through my roles as a Campus
+                    Ambassador and club member, I have worked to bring people together, share knowledge,
+                    and create impactful tech events.
+                </p>
+            </div>
+            <div class="about-card">
+                <h3>&#128161; Innovation</h3>
+                <p>
+                    I am driven by the desire to innovate and create solutions that make a difference. From
+                    hackathons to personal projects, I always look for opportunities to push boundaries and
+                    explore new possibilities.
+                </p>
+            </div>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2025 Shaik Khaja Moin. All Rights Reserved. | Built with HTML5 & CSS3</p>
-    </footer>
-</body>
-</html>
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <h2 class="section-title">Skills & Expertise</h2>
+        <p class="section-subtitle">Technologies and tools I work with to bring ideas to life.</p>
+
+        <h2 style="font-size: 24px; color: #00d4ff; margin-bottom: 20px;">Programming Languages</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>&#128187; Web Technologies</h3>
+                <div class="skill-bar-container">
+                    <div class="skill-bar-label"><span>HTML5</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill fill-html"></div></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-bar-label"><span>CSS3</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill fill-css"></div></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-bar-label"><span>JavaScript</span><span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill fill-js"></div></div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3>&#128218; Core Programming</h3>
+                <div class="skill-bar-container">
+                    <div class="skill-bar-label"><span>Python</span><span>82%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill fill-python"></div></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-bar-label"><span>Java</span><span>75%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill fill-java"></div></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-bar-label"><span>C</span><span>78%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill fill-c"></div></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-bar-label"><span>C++</span><span>76%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill fill-cpp"></div></div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <h3>&#128451; Databases & Frameworks</h3>
+                <div class="skill-bar-container">
+                    <div class="skill-bar-label"><span>SQL / JDBC</span><span>70%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill fill-sql"></div></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-bar-label"><span>Tkinter</span><span>72%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill fill-tkinter"></div></div>
+                </div>
+                <div class="skill-bar-container">
+                    <div class="skill-bar-label"><span>Git & GitHub</span><span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-bar-fill fill-git"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <h2 style="font-size: 24px; color: #00d4ff; margin-top: 50px; margin-bottom: 20px;">Tools & Platforms</h2>
+        <div class="tools-grid">
+            <div class="tool-item"><h4>&#128187; VS Code</h4><p>Primary Code Editor</p></div>
+            <div class="tool-item"><h4>&#128722; Git & GitHub</h4><p>Version Control</p></div>
+            <div class="tool-item"><h4>&#128013; Google Colab</h4><p>Python Development</p></div>
+            <div class="tool-item"><h4>&#128721; IntelliJ IDEA</h4><p>Java Development</p></div>
+            <div class="tool-item"><h4>&#128218; Command Prompt</h4><p>Terminal Operations</p></div>
+            <div class="tool-item"><h4>&#127760; Chrome DevTools</h4><p>Web Debugging</p></div>
+        </div>
+
+        <h2 style="font-size: 24px; color: #00d4ff; margin-top: 50px; margin-bottom: 20px;">Professional Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>&#129302; Leadership & Management</h3>
+                <p>Experience in sponsorship acquisition, operations management, event coordination, and team leadership across various clubs and organizations. Strong ability to manage resources and drive initiatives to successful completion.</p>
+            </div>
+            <div class="skill-card">
+                <h3>&#128161; Communication</h3>
+                <p>Effective written and verbal communication skills developed through roles as Campus Ambassador, workshop participation, and club activities. Ability to present technical concepts clearly to diverse audiences.</p>
+            </div>
+            <div class="skill-card">
+                <h3>&#127942; Problem Solving</h3>
+                <p>Strong analytical and problem-solving abilities honed through hackathon participation, technical projects, and coding challenges. Comfortable working under pressure and delivering solutions within deadlines.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-subtitle">A showcase of my technical work and creative solutions.</p>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>&#127776; Tkinter Weather Forecast System</h3>
+                <div class="tech">Python, Tkinter, API Integration</div>
+                <p>
+                    Developed a desktop-based weather forecasting application using Python and Tkinter GUI framework.
+                    The system fetches real-time weather data from weather APIs and displays current conditions,
+                    temperature, humidity, wind speed, and forecast for multiple days. The application features
+                    an intuitive graphical interface with search functionality for any city worldwide. This project
+                    demonstrated my ability to integrate external APIs with desktop applications and handle
+                    asynchronous data processing effectively.
+                </p>
+            </div>
+            <div class="project-card">
+                <h3>&#128451; JDBC Salary Accommodation System</h3>
+                <div class="tech">Java, JDBC, MySQL</div>
+                <p>
+                    Built a comprehensive salary management and accommodation tracking system using Java and JDBC
+                    for database connectivity. The system allows administrators to manage employee salary records,
+                    track accommodation allocations, generate payslips, and maintain detailed financial reports.
+                    This project showcased my understanding of database management, CRUD operations, and building
+                    robust enterprise-level applications with proper data validation and error handling.
+                </p>
+            </div>
+            <div class="project-card">
+                <h3>&#127912; HTML Freelancing Projects</h3>
+                <div class="tech">HTML5, CSS3, JavaScript</div>
+                <p>
+                    Completed multiple freelance web development projects for clients using HTML5, CSS3, and
+                    JavaScript. These projects included responsive portfolio websites, business landing pages,
+                    and interactive web applications. Each project was tailored to client requirements, featuring
+                    modern design principles, semantic HTML structure, cross-browser compatibility, and
+                    mobile-responsive layouts. This experience honed my client communication skills and
+                    ability to deliver professional-quality web solutions.
+                </p>
+            </div>
+            <div class="project-card">
+                <h3>&#128187; Multi-Page Personal Portfolio</h3>
+                <div class="tech">HTML5, CSS3, Semantic Web</div>
+                <p>
+                    Designed and developed a multi-page personal portfolio website using HTML5 semantic elements
+                    and modern CSS3 styling. The portfolio includes dedicated sections for Home, About, Skills,
+                    Projects, Achievements, and Contact information. The website features a responsive design,
+                    smooth navigation, and clean code structure following web development best practices.
+                    This project demonstrates my proficiency in web fundamentals, navigation implementation,
+                    and version control using Git and GitHub.
+                </p>
+            </div>
+            <div class="project-card">
+                <h3>&#129302; Technical Club Projects at Futurix</h3>
+                <div class="tech">Various Technologies</div>
+                <p>
+                    As an active member of Futurix Technical Club, I contributed to multiple technical projects
+                    including coding competitions, collaborative development tasks, and tech event organization.
+                    These projects involved solving algorithmic challenges, building utility tools, and creating
+                    technical documentation. My involvement in the club helped me develop teamwork skills,
+                    code review practices, and the ability to work in agile development environments.
+                </p>
+            </div>
+        </div>
